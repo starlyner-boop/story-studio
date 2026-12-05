@@ -1888,48 +1888,26 @@
       "status": "ai-reviewed"
     }
   },
-  "releaseNotes.current.nightGraph.title": {
-    "context": "Notes de version 0.9.13 > ligne NEW « Mode nuit dans l’éditeur graphe » : titre court en gras.",
+  "releaseNotes.current.packKey.title": {
+    "context": "Notes de version 0.9.14 > ligne NEW « Clé personnelle des packs » : titre court en gras.",
     "en": {
-      "sourceHash": "5165e95c3b6d",
-      "status": "ai-reviewed"
+      "status": "ai-reviewed",
+      "sourceHash": "d43f1df49def"
     },
     "it": {
-      "sourceHash": "5165e95c3b6d",
-      "status": "ai-reviewed"
+      "status": "ai-reviewed",
+      "sourceHash": "d43f1df49def"
     }
   },
-  "releaseNotes.current.nightGraph.detail": {
-    "context": "Notes de version 0.9.13 > ligne NEW « Mode nuit dans l’éditeur graphe » : détail, après le tiret.",
+  "releaseNotes.current.packKey.detail": {
+    "context": "Notes de version 0.9.14 > ligne NEW « Clé personnelle des packs » : détail, après le tiret.",
     "en": {
-      "sourceHash": "0826ce36c54d",
-      "status": "ai-reviewed"
+      "status": "ai-reviewed",
+      "sourceHash": "439cc4c1567e"
     },
     "it": {
-      "sourceHash": "0826ce36c54d",
-      "status": "ai-reviewed"
-    }
-  },
-  "releaseNotes.current.save.title": {
-    "context": "Notes de version 0.9.13 > ligne FIX « Enregistrer un nouveau projet » : titre court en gras.",
-    "en": {
-      "sourceHash": "080a7b7c6192",
-      "status": "ai-reviewed"
-    },
-    "it": {
-      "sourceHash": "080a7b7c6192",
-      "status": "ai-reviewed"
-    }
-  },
-  "releaseNotes.current.save.detail": {
-    "context": "Notes de version 0.9.13 > ligne FIX « Enregistrer un nouveau projet » : détail, après le tiret ; cite le message d’erreur de la 0.9.12.",
-    "en": {
-      "sourceHash": "d43363fbfb18",
-      "status": "ai-reviewed"
-    },
-    "it": {
-      "sourceHash": "d43363fbfb18",
-      "status": "ai-reviewed"
+      "status": "ai-reviewed",
+      "sourceHash": "439cc4c1567e"
     }
   },
   "releaseNotes.open.label": {

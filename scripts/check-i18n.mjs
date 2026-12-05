@@ -241,12 +241,10 @@ const TABLE_CALLS = {
   'src/components/AggregatePacks/AggregatePacksFunnel.jsx:step.labelKey': ['home:aggregate.step.packs', 'home:aggregate.step.audio', 'home:aggregate.step.image', 'home:aggregate.step.metadata'],
   // Tables fermées du shell ; clés explicites validées même avant leur rendu.
   'src/components/common/ReleaseNotesModal.jsx:title': [
-    'common:releaseNotes.current.nightGraph.title',
-    'common:releaseNotes.current.save.title',
+    'common:releaseNotes.current.packKey.title',
   ],
   'src/components/common/ReleaseNotesModal.jsx:detail': [
-    'common:releaseNotes.current.nightGraph.detail',
-    'common:releaseNotes.current.save.detail',
+    'common:releaseNotes.current.packKey.detail',
   ],
   'src/store/toolbarModel.js:labelKey': [
     'common:project.home.label',

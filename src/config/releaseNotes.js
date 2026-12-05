@@ -1,14 +1,12 @@
 import i18next from 'i18next';
 
 export const RELEASE_NOTES = Object.freeze({
-  version: '0.9.13',
-  date: '2026-11-16',
+  version: '0.9.14',
+  date: '2026-12-05',
   highlights: [
-    ['common:releaseNotes.current.nightGraph.title', 'common:releaseNotes.current.nightGraph.detail'],
+    ['common:releaseNotes.current.packKey.title', 'common:releaseNotes.current.packKey.detail'],
   ],
-  fixes: [
-    ['common:releaseNotes.current.save.title', 'common:releaseNotes.current.save.detail'],
-  ],
+  fixes: [],
   chores: [],
   discordUrl: 'https://discord.gg/jeC6Qk4NS',
   changelogUrl: 'https://github.com/Hugs11/story-studio/blob/main/CHANGELOG.md',

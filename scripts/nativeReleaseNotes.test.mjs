@@ -47,7 +47,7 @@ test('fenêtre réelle : version courante traduite ; notes antérieures à 0.9.1
     assert.equal(render('0.9.9'), '');
     assert.equal(render('0.9.10-beta.1'), '');
     const historical = render('0.9.9', HistoricalReleaseNotesModal);
-    if (language === 'fr') assert.ok(historical.includes(i18next.t(RELEASE_NOTES.fixes[0][0])));
+    if (language === 'fr') assert.ok(historical.includes(i18next.t([...RELEASE_NOTES.highlights, ...RELEASE_NOTES.fixes][0][0])));
     else assert.equal(historical, '');
   }
 });

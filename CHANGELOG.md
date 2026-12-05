@@ -8,6 +8,16 @@ public version; this file stays as the concise project history.
 
 ---
 
+## [0.9.14] - 2026-12-05
+
+Test pre-release of the starlyner-boop fork.
+
+### Added
+
+- Options > Catalogue: a personal XXTEA key can be loaded from a file or pasted in hexadecimal. It is tried after
+  the clear reading and the common key, so device-format packs enciphered with that key can be read; ordinary packs
+  are unaffected.
+
 ## [0.9.13] - 2026-11-16
 
 Story Studio 0.9.13 is a quick follow-up to 0.9.12: it fixes saving a new project and adds night mode to the
