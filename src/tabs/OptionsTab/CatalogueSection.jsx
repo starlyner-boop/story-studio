@@ -17,6 +17,7 @@ import { CatalogueBackupImport } from '../../components/Catalogue/backup/Catalog
 import { Button } from '../../components/common/Button.jsx';
 import { Tooltip } from '../../components/common/Tooltip.jsx';
 import { LuniiPermission } from './LuniiPermission.jsx';
+import { PackUserKey } from './PackUserKey.jsx';
 
 export function CatalogueSection({ className, sectionRef, workspaceDir, api = catalogueApi() }) {
   const { t, line } = useCatalogueTranslation();
@@ -65,6 +66,7 @@ export function CatalogueSection({ className, sectionRef, workspaceDir, api = ca
       }}>{t('catalogue:preferences.reanalyze.action')}</Button>
     </div>
     <LuniiPermission api={api} />
+    <PackUserKey />
     <div className="opts-row">
       <div className="opts-row-info">
         <div className="opts-row-label">{t('catalogue:preferences.location.label')}</div>

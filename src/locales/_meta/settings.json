@@ -405,6 +405,116 @@
     },
     "context": "Préférences > Silences audio ; label : « Silence à la fin ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés."
   },
+  "packKey.label": {
+    "context": "Préférences > Catalogue ; label : « Clé personnelle des packs ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "d43f1df49def",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "d43f1df49def",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.description": {
+    "context": "Préférences > Catalogue ; description : « Clé XXTEA essayée après la lecture en clair et la clé commune, pour les packs au format appareil que le logiciel ne sait pas lire. Fichier de 16 octets ou 32 chiffres hexadécimaux. ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "d5dad75f45ba",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "d5dad75f45ba",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.status.none": {
+    "context": "Préférences > Catalogue ; none : « Aucune clé chargée. ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "ac7a49d6b351",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "ac7a49d6b351",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.status.loaded": {
+    "context": "Préférences > Catalogue ; loaded : « Clé chargée : {{key}} ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "5e1b4ff86ee9",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "5e1b4ff86ee9",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.file.action": {
+    "context": "Préférences > Catalogue ; action : « Charger un fichier… ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "2b51d12aeaba",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "2b51d12aeaba",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.file.title": {
+    "context": "Préférences > Catalogue ; title : « Choisir le fichier de la clé ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "deeaf8b7d09c",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "deeaf8b7d09c",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.text.placeholder": {
+    "context": "Préférences > Catalogue ; placeholder : « 32 chiffres hexadécimaux ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "996d0389aa2d",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "996d0389aa2d",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.text.action": {
+    "context": "Préférences > Catalogue ; action : « Utiliser ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "26b1dfe48e51",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "26b1dfe48e51",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.clear.action": {
+    "context": "Préférences > Catalogue ; action : « Retirer ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "41e22ed93372",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "41e22ed93372",
+      "status": "ai-reviewed"
+    }
+  },
+  "packKey.reanalyze.hint": {
+    "context": "Préférences > Catalogue ; hint : « Relancez l’analyse du catalogue pour relire les packs déjà refusés. ». Texte de présentation, ne pas traduire les noms auteur ni les identifiants techniques interpolés.",
+    "en": {
+      "sourceHash": "2853bdd080f6",
+      "status": "ai-reviewed"
+    },
+    "it": {
+      "sourceHash": "2853bdd080f6",
+      "status": "ai-reviewed"
+    }
+  },
   "images.start.progress": {
     "en": {
       "sourceHash": "6948ddf080e1",

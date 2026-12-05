@@ -21,6 +21,9 @@ use crate::support::fs_pack_diagnostics::{
 pub(crate) enum FsPackVariant {
     /// `ri`/`si`/`li` and assets enciphered with the common key.
     Encrypted,
+    /// Same layout as `Encrypted`, enciphered with the XXTEA key the user
+    /// loaded in the options ([`crate::support::pack_user_key`]).
+    EncryptedUserKey,
     /// `ri.plain`/`si.plain`/`li.plain`, assets with an extension.
     Plain,
     /// Same names as `Encrypted` (no suffix, extensionless assets) but stored
@@ -32,7 +35,7 @@ pub(crate) enum FsPackVariant {
 impl FsPackVariant {
     fn index_name(self, base: &str) -> String {
         match self {
-            Self::Encrypted | Self::Cleartext => base.to_string(),
+            Self::Encrypted | Self::EncryptedUserKey | Self::Cleartext => base.to_string(),
             Self::Plain => format!("{base}.plain"),
         }
     }
@@ -40,6 +43,10 @@ impl FsPackVariant {
     fn decode(self, bytes: &[u8]) -> Vec<u8> {
         match self {
             Self::Encrypted => decipher_common_key(bytes),
+            Self::EncryptedUserKey => match crate::support::pack_user_key::current() {
+                Some(key) => decipher_with_key(bytes, &key),
+                None => bytes.to_vec(),
+            },
             Self::Plain | Self::Cleartext => bytes.to_vec(),
         }
     }
@@ -47,6 +54,7 @@ impl FsPackVariant {
     fn preview_name(self) -> &'static str {
         match self {
             Self::Encrypted => "encrypted",
+            Self::EncryptedUserKey => "encryptedUserKey",
             Self::Plain => "plain",
             Self::Cleartext => "cleartext",
         }
@@ -56,6 +64,7 @@ impl FsPackVariant {
     pub(crate) fn from_preview_name(name: &str) -> Option<Self> {
         match name {
             "encrypted" => Some(Self::Encrypted),
+            "encryptedUserKey" => Some(Self::EncryptedUserKey),
             "plain" => Some(Self::Plain),
             "cleartext" => Some(Self::Cleartext),
             _ => None,
@@ -67,8 +76,8 @@ impl FsPackVariant {
 /// stored in clear (it only orders the content probe, it never proves it).
 pub(crate) const FS_PACK_CLEARTEXT_MARKER: &str = ".cleartext";
 
-/// Neither a clear read nor the common key yields a valid asset index: the
-/// pack is enciphered with another (device-bound) key.
+/// Neither a clear read, the common key nor the user's key yields a valid
+/// asset index: the pack is enciphered with another (device-bound) key.
 #[derive(Debug, Eq, PartialEq)]
 pub(crate) struct FsPackUnknownKey;
 
@@ -124,7 +133,10 @@ pub(crate) fn resolve_fs_pack_index_variant(
         return match (cleartext_marker, clear, deciphered) {
             (true, true, _) | (false, true, false) => Ok(FsPackVariant::Cleartext),
             (_, _, true) => Ok(FsPackVariant::Encrypted),
-            (_, false, false) => Err(FsPackUnknownKey),
+            (_, false, false) => crate::support::pack_user_key::current()
+                .filter(|key| index_names_readable(&decipher_with_key(sample, key)) == Some(true))
+                .map(|_| FsPackVariant::EncryptedUserKey)
+                .ok_or(FsPackUnknownKey),
         };
     }
     // Nothing to judge (no image nor sound record): the marker decides.
@@ -225,16 +237,15 @@ const COMMON_KEY: [u8; 16] = [
 ];
 
 fn xxtea_key() -> [u32; 4] {
+    xxtea_words(&COMMON_KEY)
+}
+
+fn xxtea_words(key: &[u8; 16]) -> [u32; 4] {
     [
-        u32::from_be_bytes([COMMON_KEY[0], COMMON_KEY[1], COMMON_KEY[2], COMMON_KEY[3]]),
-        u32::from_be_bytes([COMMON_KEY[4], COMMON_KEY[5], COMMON_KEY[6], COMMON_KEY[7]]),
-        u32::from_be_bytes([COMMON_KEY[8], COMMON_KEY[9], COMMON_KEY[10], COMMON_KEY[11]]),
-        u32::from_be_bytes([
-            COMMON_KEY[12],
-            COMMON_KEY[13],
-            COMMON_KEY[14],
-            COMMON_KEY[15],
-        ]),
+        u32::from_be_bytes([key[0], key[1], key[2], key[3]]),
+        u32::from_be_bytes([key[4], key[5], key[6], key[7]]),
+        u32::from_be_bytes([key[8], key[9], key[10], key[11]]),
+        u32::from_be_bytes([key[12], key[13], key[14], key[15]]),
     ]
 }
 
@@ -242,12 +253,11 @@ fn xxtea_mx(k: &[u32; 4], e: usize, p: usize, y: u32, z: u32, sum: u32) -> u32 {
     ((z >> 5 ^ y << 2).wrapping_add(y >> 3 ^ z << 4)) ^ ((sum ^ y).wrapping_add(k[(p & 3) ^ e] ^ z))
 }
 
-fn xxtea_decipher(v: &mut [u32]) {
+fn xxtea_decipher(v: &mut [u32], k: &[u32; 4]) {
     let n = v.len();
     if n < 2 {
         return;
     }
-    let k = xxtea_key();
     const DELTA: u32 = 0x9e3779b9;
     let rounds = 1u32 + 52 / n as u32;
     let mut sum = rounds.wrapping_mul(DELTA);
@@ -256,12 +266,12 @@ fn xxtea_decipher(v: &mut [u32]) {
         let e = ((sum >> 2) & 3) as usize;
         for p in (1..n).rev() {
             let z = v[p - 1];
-            let m = xxtea_mx(&k, e, p, y, z, sum);
+            let m = xxtea_mx(k, e, p, y, z, sum);
             v[p] = v[p].wrapping_sub(m);
             y = v[p];
         }
         let z = v[n - 1];
-        let m = xxtea_mx(&k, e, 0, y, z, sum);
+        let m = xxtea_mx(k, e, 0, y, z, sum);
         v[0] = v[0].wrapping_sub(m);
         y = v[0];
         sum = sum.wrapping_sub(DELTA);
@@ -271,6 +281,15 @@ fn xxtea_decipher(v: &mut [u32]) {
 // Mirror of Java XXTEACipher.cipherCommonKey(DECIPHER, data):
 // deciphers min(128, len/4) ints from the first 512 bytes, leaves the rest unchanged.
 fn decipher_common_key(data: &[u8]) -> Vec<u8> {
+    decipher_xxtea(data, &xxtea_key())
+}
+
+/// Same partial XXTEA deciphering as the common key, with the user's key.
+fn decipher_with_key(data: &[u8], key: &[u8; 16]) -> Vec<u8> {
+    decipher_xxtea(data, &xxtea_words(key))
+}
+
+fn decipher_xxtea(data: &[u8], key: &[u32; 4]) -> Vec<u8> {
     let op = (data.len() / 4).min(128);
     if op < 2 {
         return data.to_vec();
@@ -278,7 +297,7 @@ fn decipher_common_key(data: &[u8]) -> Vec<u8> {
     let mut v: Vec<u32> = (0..op)
         .map(|i| u32::from_le_bytes(data[i * 4..i * 4 + 4].try_into().unwrap()))
         .collect();
-    xxtea_decipher(&mut v);
+    xxtea_decipher(&mut v, key);
     let mut result = data.to_vec();
     for (i, val) in v.iter().enumerate() {
         result[i * 4..i * 4 + 4].copy_from_slice(&val.to_le_bytes());
@@ -1544,6 +1563,11 @@ pub(crate) mod fs_fixtures {
     /// Test-only inverse of `decipher_common_key`: an encrypted fixture can
     /// only be produced by enciphering, never by the decoder under test.
     pub(crate) fn encipher_common_key(data: &[u8]) -> Vec<u8> {
+        encipher_with_key(data, &super::COMMON_KEY)
+    }
+
+    /// Test-only inverse of the user-key deciphering.
+    pub(crate) fn encipher_with_key(data: &[u8], key: &[u8; 16]) -> Vec<u8> {
         let n = (data.len() / 4).min(128);
         if n < 2 {
             return data.to_vec();
@@ -1551,7 +1575,7 @@ pub(crate) mod fs_fixtures {
         let mut v: Vec<u32> = (0..n)
             .map(|i| u32::from_le_bytes(data[i * 4..i * 4 + 4].try_into().unwrap()))
             .collect();
-        let k = super::xxtea_key();
+        let k = super::xxtea_words(key);
         const DELTA: u32 = 0x9e3779b9;
         let rounds = 1u32 + 52 / n as u32;
         let mut sum = 0u32;
@@ -2029,6 +2053,55 @@ mod tests {
             assert!(assets.iter().any(|a| a == CLEARTEXT_AUDIO), "{marker}");
             fs::remove_dir_all(dir).expect("cleanup cleartext fixture");
         }
+    }
+
+    #[test]
+    fn pack_enciphered_with_the_user_key_is_read_only_once_that_key_is_loaded() {
+        use super::fs_fixtures::{
+            encipher_common_key, encipher_with_key, write_cleartext_pack, CLEARTEXT_AUDIO,
+            CLEARTEXT_IMAGE,
+        };
+        use crate::support::pack_user_key::tests::with_key;
+        const USER_KEY: [u8; 16] = [
+            0x10, 0x32, 0x54, 0x76, 0x98, 0xba, 0xdc, 0xfe, 0xef, 0xcd, 0xab, 0x89, 0x67, 0x45,
+            0x23, 0x01,
+        ];
+        let dir = temp_dir("user_key_conversion");
+        let pack_dir = dir.join(DIALECT_PACK_UUID);
+        write_cleartext_pack(&pack_dir, false);
+        for name in ["ri", "si", "li", "rf/000/IMAGE001", "sf/000/SOUND001"] {
+            let clear = fs::read(pack_dir.join(name)).unwrap();
+            fs::write(pack_dir.join(name), encipher_with_key(&clear, &USER_KEY)).unwrap();
+        }
+        let output_zip = dir.join("converted.zip");
+
+        // Without the key, the pack stays refused exactly as before.
+        with_key(None, || {
+            let error = read_fs_pack_to_studio_zip(&pack_dir, &output_zip, "User key")
+                .expect_err("no user key loaded");
+            assert!(error.contains("IMPORT_FS_ENCRYPTED_UNKNOWN_KEY"), "{error}");
+        });
+
+        with_key(Some(USER_KEY), || {
+            let preview = read_fs_pack_preview(&pack_dir).expect("preview");
+            assert_eq!(preview["variant"], "encryptedUserKey");
+            read_fs_pack_to_studio_zip(&pack_dir, &output_zip, "User key")
+                .expect("convert with the user key");
+            let assets = converted_assets(&output_zip);
+            assert!(assets.iter().any(|a| a == CLEARTEXT_IMAGE));
+            assert!(assets.iter().any(|a| a == CLEARTEXT_AUDIO));
+
+            // The common key keeps precedence: an ordinary pack is unaffected.
+            let common_dir = dir.join("common").join(DIALECT_PACK_UUID);
+            write_cleartext_pack(&common_dir, false);
+            for name in ["ri", "si"] {
+                let clear = fs::read(common_dir.join(name)).unwrap();
+                fs::write(common_dir.join(name), encipher_common_key(&clear)).unwrap();
+            }
+            let preview = read_fs_pack_preview(&common_dir).expect("common preview");
+            assert_eq!(preview["variant"], "encrypted");
+        });
+        fs::remove_dir_all(dir).expect("cleanup user key fixture");
     }
 
     #[test]

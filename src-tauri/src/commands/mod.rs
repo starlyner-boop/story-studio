@@ -9,6 +9,7 @@ pub mod files;
 pub mod generation;
 pub mod media_probe;
 pub mod pack;
+pub mod pack_user_key;
 pub mod piper;
 pub mod podcast;
 pub mod project_codec;

@@ -249,6 +249,11 @@ pub fn run() {
                 &NativeStartupWriter(app.handle()))? {
                 return Ok(());
             }
+            // Before any catalogue analysis: a pack enciphered with the user's
+            // key must not be judged unreadable for want of the key.
+            if let Ok(dir) = tauri::Manager::path(app).app_config_dir() {
+                support::pack_user_key::load(&dir);
+            }
             commands::lunii_device::watch(app.handle().clone());
             #[cfg(target_os = "linux")]
             {
@@ -463,7 +468,11 @@ pub fn run() {
             commands::diagnostics::startup_blocked,
             commands::diagnostics::exit_secondary_instance,
             commands::diagnostics::set_log_level,
-            commands::diagnostics::get_current_log_file
+            commands::diagnostics::get_current_log_file,
+            commands::pack_user_key::pack_user_key_status,
+            commands::pack_user_key::pack_user_key_set,
+            commands::pack_user_key::pack_user_key_load_file,
+            commands::pack_user_key::pack_user_key_clear
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

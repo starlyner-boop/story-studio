@@ -104,7 +104,12 @@ pub fn read_cover(
             if let Some(variant) = observation["raw"]["variant"]
                 .as_str()
                 .and_then(FsPackVariant::from_preview_name)
-                .filter(|variant| *variant == FsPackVariant::Encrypted)
+                .filter(|variant| {
+                    matches!(
+                        variant,
+                        FsPackVariant::Encrypted | FsPackVariant::EncryptedUserKey
+                    )
+                })
             {
                 return Ok(decode_fs_pack_asset(variant, &bytes));
             }

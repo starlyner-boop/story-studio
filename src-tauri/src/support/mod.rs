@@ -13,6 +13,7 @@ pub(crate) mod linux_microphone_permission;
 pub(crate) mod linux_webview_gestures;
 pub mod lunii_zip_validator;
 pub(crate) mod network;
+pub(crate) mod pack_user_key;
 pub mod paths;
 pub mod temp;
 pub(crate) mod tool_resolver;

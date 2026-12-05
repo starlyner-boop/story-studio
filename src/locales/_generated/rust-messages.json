@@ -4341,6 +4341,22 @@
     "params": []
   },
   {
+    "code": "PACK_USER_KEY_INVALID",
+    "params": []
+  },
+  {
+    "code": "PACK_USER_KEY_READ_FAILED",
+    "params": [
+      "error"
+    ]
+  },
+  {
+    "code": "PACK_USER_KEY_SAVE_FAILED",
+    "params": [
+      "error"
+    ]
+  },
+  {
     "code": "FILES_INVALID_NODESIZE",
     "params": [
       "nodeSize"

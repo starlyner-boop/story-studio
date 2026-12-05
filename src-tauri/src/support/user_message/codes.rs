@@ -965,6 +965,9 @@ pub(crate) const IMPORT_FS_INDEX_READ_FAILED: &str = "IMPORT_FS_INDEX_READ_FAILE
 pub(crate) const FILES_NI_READ_FAILED: &str = "FILES_NI_READ_FAILED";
 pub(crate) const IMPORT_FS_INDEX_TOO_SHORT: &str = "IMPORT_FS_INDEX_TOO_SHORT";
 pub(crate) const IMPORT_FS_ENCRYPTED_UNKNOWN_KEY: &str = "IMPORT_FS_ENCRYPTED_UNKNOWN_KEY";
+pub(crate) const PACK_USER_KEY_INVALID: &str = "PACK_USER_KEY_INVALID";
+pub(crate) const PACK_USER_KEY_READ_FAILED: &str = "PACK_USER_KEY_READ_FAILED";
+pub(crate) const PACK_USER_KEY_SAVE_FAILED: &str = "PACK_USER_KEY_SAVE_FAILED";
 pub(crate) const FILES_INVALID_NODESIZE: &str = "FILES_INVALID_NODESIZE";
 pub(crate) const FILES_NI_TRUNCATED_AT_NODE: &str = "FILES_NI_TRUNCATED_AT_NODE";
 pub(crate) const FILES_FS_PACK_EMPTY_STAGES: &str = "FILES_FS_PACK_EMPTY_STAGES";
@@ -3568,6 +3571,9 @@ pub(crate) const REGISTRY: &[(&str, &[&str], Option<&str>)] = &[
     (FILES_NI_READ_FAILED, &["error"], None),
     (IMPORT_FS_INDEX_TOO_SHORT, &["byteCount"], Some("byteCount")),
     (IMPORT_FS_ENCRYPTED_UNKNOWN_KEY, &[], None),
+    (PACK_USER_KEY_INVALID, &[], None),
+    (PACK_USER_KEY_READ_FAILED, &["error"], None),
+    (PACK_USER_KEY_SAVE_FAILED, &["error"], None),
     (FILES_INVALID_NODESIZE, &["nodeSize"], None),
     (FILES_NI_TRUNCATED_AT_NODE, &["index"], None),
     (FILES_FS_PACK_EMPTY_STAGES, &[], None),

@@ -14457,6 +14457,39 @@
       "sourceHash": "ec3874d0f7e0"
     }
   },
+  "PACK_USER_KEY_INVALID": {
+    "context": "SETTINGS > erreur ou journal utilisateur ; src-tauri/src/commands/pack_user_key.rs ; Clé non reconnue : il faut 16 octets ou 32 chiffres hexadécimaux.",
+    "en": {
+      "status": "ai-reviewed",
+      "sourceHash": "560354dba1c7"
+    },
+    "it": {
+      "status": "ai-reviewed",
+      "sourceHash": "560354dba1c7"
+    }
+  },
+  "PACK_USER_KEY_READ_FAILED": {
+    "context": "SETTINGS > erreur ou journal utilisateur ; src-tauri/src/commands/pack_user_key.rs ; Impossible de lire le fichier de la clé : {{error}}",
+    "en": {
+      "status": "ai-reviewed",
+      "sourceHash": "f380a4650972"
+    },
+    "it": {
+      "status": "ai-reviewed",
+      "sourceHash": "f380a4650972"
+    }
+  },
+  "PACK_USER_KEY_SAVE_FAILED": {
+    "context": "SETTINGS > erreur ou journal utilisateur ; src-tauri/src/commands/pack_user_key.rs ; Impossible d’enregistrer la clé : {{error}}",
+    "en": {
+      "status": "ai-reviewed",
+      "sourceHash": "bb562f474579"
+    },
+    "it": {
+      "status": "ai-reviewed",
+      "sourceHash": "bb562f474579"
+    }
+  },
   "FILES_INVALID_NODESIZE": {
     "context": "FILES > erreur ou journal utilisateur ; src-tauri/src/support/fs_pack_reader.rs:309 ; nodeSize invalide : {{nodeSize}}",
     "en": {
